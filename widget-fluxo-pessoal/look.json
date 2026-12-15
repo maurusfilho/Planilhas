@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "month balance (income minus expenses), income and expense totals, quick logging of an amount as income or expense, undo, recent entries",
+  "asked": "",
+  "theme": false,
+  "build": "subs",
+  "things": ["receipt tape", "wallet", "coin jar", "bank statement", "two-pan scale", "cash register display"],
+  "ideas": [
+    {"name": "Receipt tape", "body": "a paper receipt strip with a zigzag bottom edge, mono digits, dark ink on off-white, green and red marks", "holds": "the total line is the month balance; each receipt line is one entry with + or - amount", "detail": "no store header, no barcode", "own": false, "ground": "#F4F1EA, #1C1B19, #1E7B34, #B3261E; dark #1A1918", "type": "default", "rows": "time, category word, signed amount right aligned in mono", "fit": 4, "calm": false},
+    {"name": "Two-way bars", "body": "a center line with an income bar growing up in green and an expense bar growing down in coral, on deep navy", "holds": "bar lengths are month income and expenses; balance big above", "detail": "no axis numbers", "own": false, "ground": "#10192B, #E9EEF7, #5BD08A, #FF7A6B; light #F3F6FB", "type": "rounded", "rows": "dot in green or coral, category, amount", "fit": 5, "calm": false},
+    {"name": "Register display", "body": "a black LCD-style band with big green mono balance, buttons below like keys", "holds": "display holds the balance; keys add amounts", "detail": "no glow, no segments", "own": false, "ground": "#0E1110, #6CF0A0, #F2F2EE, #FF6B5A; light #F2F2EE", "type": "default", "rows": "mono lines under the display", "fit": 3, "calm": false},
+    {"name": "Calm ledger", "body": "white card, ink and gray text, green for in and red for out only on the numbers and the bar", "holds": "balance hero, in and out under it, a thin split bar of in versus out", "detail": "no ornaments", "own": false, "ground": "#FFFFFF, #111111, #1E7B34, #B3261E; dark #151515", "type": "default", "rows": "category and date, signed amount right", "fit": 4, "calm": true}
+  ]
+}

@@ -8,3 +8,9 @@ dados/
 scripts/hlm_one/
 planilhas/HLM_ONE_Gestao.xlsm
 relatorios/
+
+# Widget: arquivos gerados pelo verificador
+widget-fluxo-pessoal/*
+!widget-fluxo-pessoal/widget.js
+!widget-fluxo-pessoal/widget.json
+!widget-fluxo-pessoal/look.json
