@@ -802,9 +802,9 @@ def build(path, exemplo=False, macro=False, dados=None):
         if r == ONC:
             o.write(i, 0, "Sem etapa / etapa inválida (corrigir)", fm(border=1, border_color=LINE, indent=1, italic=True, font_color=RED_FG))
             o.write_blank(i, 1, None, f_au(MOEDA))
-            o.write_formula(i, 3, '=SUMIFS(D_VALOR,D_STATUS,"<>A PAGAR")-SUM(D%d:D%d)' % (O1, O2), f_au(MOEDA))
-            o.write_formula(i, 4, "=SUM(F_TOTAL)-SUM(E%d:E%d)" % (O1, O2), f_au(MOEDA))
-            o.write_formula(i, 6, '=SUMIFS(D_VALOR,D_STATUS,"A PAGAR")-SUM(G%d:G%d)' % (O1, O2), f_au(MOEDA))
+            o.write_formula(i, 3, '=ROUND(SUMIFS(D_VALOR,D_STATUS,"<>A PAGAR")-SUM(D%d:D%d),2)' % (O1, O2), f_au(MOEDA))
+            o.write_formula(i, 4, "=ROUND(SUM(F_TOTAL)-SUM(E%d:E%d),2)" % (O1, O2), f_au(MOEDA))
+            o.write_formula(i, 6, '=ROUND(SUMIFS(D_VALOR,D_STATUS,"A PAGAR")-SUM(G%d:G%d),2)' % (O1, O2), f_au(MOEDA))
             o.write_blank(i, 9, None, f_au(PCT))
             o.write(i, 14, "SIM", f_au(align="center"))
         else:
@@ -1059,9 +1059,9 @@ def build(path, exemplo=False, macro=False, dados=None):
     radm = rsub + 1              # 33 adm
     rtot = radm + 1              # 34 total
     a.merge_range("B%d:C%d" % (rnc, rnc), "Despesas sem categoria/tipo válido (corrigir)", fm(border=1, border_color=LINE, indent=1, italic=True, font_color=RED_FG))
-    a.write_formula("D%d" % rnc, '=SUMIFS(D_VALOR,D_MES,SelMes,D_TIPO,"OFICIAL",D_STATUS,"<>A PAGAR")-SUM(D%d:D%d)' % (ac_r1, rnc - 1), f_au(MOEDA))
-    a.write_formula("E%d" % rnc, '=SUMIFS(D_VALOR,D_MES,SelMes,D_TIPO,"ESPECIAL",D_STATUS,"<>A PAGAR")-SUM(E%d:E%d)' % (ac_r1, rnc - 1), f_au(MOEDA))
-    a.write_formula("F%d" % rnc, '=SUMIFS(D_VALOR,D_MES,SelMes,D_STATUS,"<>A PAGAR")-SUM(F%d:F%d)' % (ac_r1, rnc - 1), f_au(MOEDA, bold=True))
+    a.write_formula("D%d" % rnc, '=ROUND(SUMIFS(D_VALOR,D_MES,SelMes,D_TIPO,"OFICIAL",D_STATUS,"<>A PAGAR")-SUM(D%d:D%d),2)' % (ac_r1, rnc - 1), f_au(MOEDA))
+    a.write_formula("E%d" % rnc, '=ROUND(SUMIFS(D_VALOR,D_MES,SelMes,D_TIPO,"ESPECIAL",D_STATUS,"<>A PAGAR")-SUM(E%d:E%d),2)' % (ac_r1, rnc - 1), f_au(MOEDA))
+    a.write_formula("F%d" % rnc, '=ROUND(SUMIFS(D_VALOR,D_MES,SelMes,D_STATUS,"<>A PAGAR")-SUM(F%d:F%d),2)' % (ac_r1, rnc - 1), f_au(MOEDA, bold=True))
     a.write_formula("G%d" % rnc, "=IFERROR(F%d/$F$%d,0)" % (rnc, rsub), f_au(PCT))
     a.merge_range("B%d:C%d" % (rfo, rfo), "Mão de obra — folha de pagamento", f_lbl_b)
     a.write_formula("D%d" % rfo, "=" + acol(20), f_au(MOEDA))
