@@ -41,3 +41,29 @@ Para alterar a macro, edite `scripts/vba/ModAcerto.bas` e recompile o `vbaProjec
 soffice --headless --accept="socket,host=localhost,port=2002;urp;" --norestore &
 python3 scripts/gerar_vba.py 15            # 15 = número de abas
 ```
+
+## Importar acertos de contas (PDF) automaticamente
+
+`scripts/acertos/` lê os PDFs de **ACERTO DE CONTAS** (com e sem nota) e atualiza as planilhas de cada obra:
+
+```bash
+python3 scripts/acertos/atualizar.py --planilhas PASTA_COM_AS_PLANILHAS --pdfs PASTA_COM_OS_PDFS --saida PASTA_SAIDA
+```
+
+- **Confere as contas de cada PDF**: soma dos itens, TOTAL gasto, taxa de administração, divisão e saldos (com aportes e vendas).
+- **Escolhe a planilha pela obra** (`OBRA ...` do PDF = CONFIG › Nome do empreendimento). Se a obra ainda não tem planilha, cria uma nova a partir do modelo, copiando os cadastros (sócios, taxa, categorias, etapas e equipe).
+- **Lança cada item** em DESPESAS, FOLHA PAG, APORTES ou RECEBIMENTOS, com a origem `arquivo · item N` na observação. A categoria e a etapa vêm dos lançamentos parecidos que já existem na planilha.
+- **Não duplica**: o que já foi importado é ignorado, então pode rodar de novo com os mesmos PDFs.
+- **Marca alertas** (⚠) na observação e no `RELATORIO_IMPORTACAO.md`:
+  - item repetido no mesmo acerto;
+  - item com data igual ao do acerto anterior;
+  - item igual nas duas obras no mesmo mês.
+- **Preserva tudo** (gráficos, fórmulas e macro): a planilha é regenerada pelo modelo (`gerar_planilha.py`) com os valores digitados (`planilha_io.py`).
+
+| Arquivo | Para quê |
+|---|---|
+| `ler_acerto.py` | Lê um PDF de acerto (com texto; os escaneados não). |
+| `importar.py` | Classifica, deduplica e marca alertas. |
+| `planilha_io.py` | Extrai os dados digitados de uma planilha e regenera a planilha pelo modelo. |
+| `atualizar.py` | Comando único: PDFs + planilhas → planilhas atualizadas + relatório. |
+| `recalcular.py` | (Opcional) Recalcula no LibreOffice para conferir os saldos: `PYTHONPATH=/usr/lib/python3/dist-packages python3.11 scripts/acertos/recalcular.py X.xlsm --saida PASTA`. |

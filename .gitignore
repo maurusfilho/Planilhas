@@ -8,3 +8,7 @@ dados/
 scripts/hlm_one/
 planilhas/HLM_ONE_Gestao.xlsm
 relatorios/
+
+# Planilhas geradas com dados reais pelo importador de acertos (scripts/acertos/)
+planilhas/*_Gestao.xlsm
+RELATORIO_IMPORTACAO.md
