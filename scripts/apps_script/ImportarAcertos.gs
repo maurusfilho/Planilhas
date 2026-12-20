@@ -6,7 +6,7 @@
  *   2. Apague o que estiver no editor, cole este arquivo inteiro e clique em Salvar (ícone de disquete).
  *   3. Volte à planilha e recarregue a página: aparece o menu "HLM".
  *   4. HLM › Importar acertos agora  (na 1ª vez o Google pede autorização: Avançado › Acessar).
- *   5. HLM › Ativar importação automática (1×/dia) — opcional.
+ *   5. HLM › Ativar importação automática (a cada 15 min).
  *
  * O que faz:
  *   - Lê os PDFs de acerto da pasta do Drive "1 - ENVIAR ACERTOS AQUI (PDF)" (ou da pasta escolhida no menu).
@@ -20,7 +20,7 @@
 var HLM_CFG = {
   NOME_PASTA_PDFS: '1 - ENVIAR ACERTOS AQUI (PDF)',
   TAXA_PADRAO: 0.15,
-  HORA_AUTOMATICO: 7,
+  MINUTOS_AUTOMATICO: 15,
   ABA_LOG: 'IMPORTAÇÃO',
   ABA_CONTROLE: '_ARQUIVOS_LIDOS'
 };
@@ -32,7 +32,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('HLM')
     .addItem('Importar acertos agora', 'importarAcertos')
     .addSeparator()
-    .addItem('Ativar importação automática (1×/dia)', 'ativarAutomatico')
+    .addItem('Ativar importação automática (a cada 15 min)', 'ativarAutomatico')
     .addItem('Desativar importação automática', 'desativarAutomatico')
     .addSeparator()
     .addItem('Escolher pasta dos PDFs…', 'escolherPasta')
@@ -60,9 +60,9 @@ function releTudo() {
 
 function ativarAutomatico() {
   desativarAutomatico_(true);
-  ScriptApp.newTrigger('importarAcertosAutomatico').timeBased().everyDays(1).atHour(HLM_CFG.HORA_AUTOMATICO).create();
-  SpreadsheetApp.getUi().alert('Pronto: todo dia, por volta das ' + HLM_CFG.HORA_AUTOMATICO +
-    'h, a planilha lê os PDFs novos da pasta e lança os itens sozinha. O resultado fica na aba ' + HLM_CFG.ABA_LOG + '.');
+  ScriptApp.newTrigger('importarAcertosAutomatico').timeBased().everyMinutes(HLM_CFG.MINUTOS_AUTOMATICO).create();
+  SpreadsheetApp.getUi().alert('Pronto: a cada ' + HLM_CFG.MINUTOS_AUTOMATICO +
+    ' minutos a planilha confere a pasta e lança sozinha os PDFs novos desta obra. O resultado fica na aba ' + HLM_CFG.ABA_LOG + '.');
 }
 
 function desativarAutomatico(silencioso) {
